@@ -1,0 +1,25 @@
+
+services:
+  vault:
+    image: hashicorp/vault:1.18
+    container_name: healthcare-vault
+    restart: unless-stopped
+
+    ports:
+      - "8200:8200"
+
+    cap_add:
+      - IPC_LOCK
+
+    volumes:
+      - vault_data:/vault/file            #vault_data: docker named volume
+      - ./vault/config/vault.hcl:/vault/config/vault.hcl:ro
+
+    command: vault server -config=/vault/config/vault.hcl
+
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+
+volumes:
+  vault_data:
+    name: healthcare_vault_data
