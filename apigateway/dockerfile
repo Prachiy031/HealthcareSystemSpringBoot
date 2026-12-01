@@ -1,0 +1,11 @@
+# Java 21 runtime image
+FROM eclipse-temurin:21-jre
+
+# Working directory inside container
+WORKDIR /app
+
+# Copy generated Spring Boot JAR
+COPY target/*.jar app.jar
+
+# Run application using this commands
+ENTRYPOINT ["java", "-jar", "app.jar"]

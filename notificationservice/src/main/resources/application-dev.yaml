@@ -15,8 +15,15 @@ spring:
   config:             
     import: 
       - "vault://"     #connects to vault configuration
-      - "configserver:http://localhost:8888"  #connects to configserver on github
-
+      - "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"  #connects to configserver on github
+  
+  security:
+    oauth2:
+      resourceserver:    #notification service is resource server {application that protects its apis using access tokens} 
+        jwt:
+          issuer-uri:  http://localhost:8180/realms/healthcare-system     #identifies keycloak realm that issues your token
+      
+      
   cloud:
     vault:
       uri: ${VAULT_ADDR:http://127.0.0.1:8200}

@@ -2,10 +2,10 @@ spring:
   application:
     name: admin-server
     
-eureka:           #admin server will be eureka server client for retrieving service's data through eureka for monitoring
+eureka:          #this service acts as eureka client and registers itself with eureka server 
   client:
-    service-url:
-      defaultzone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
 
 management:
   endpoints:
@@ -17,4 +17,4 @@ management:
       show-details: always
     
 server:
-  port: 9080
+  port: ${ADMIN_SERVER_PORT:8083}

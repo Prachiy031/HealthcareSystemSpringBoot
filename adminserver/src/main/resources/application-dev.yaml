@@ -1,0 +1,11 @@
+eureka:          #this service acts as eureka client and registers itself with eureka server 
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/healthcare-system

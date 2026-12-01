@@ -1,46 +1,22 @@
 spring:
-      
-  data:
-    mongodb:  #we are using key names stored in vault as username and passoword placeholders
-      uri:  mongodb://${mongo_username}:${mongo_password}@127.0.0.1:27017/healthcare?authSource=admin  #before usig vault it was : ${MONGO_URI:mongodb://root:rootpassword@127.0.0.1:27017/healthcare?authSource=admin}
-   
-  config:             
-    import: 
-      - "vault://"     #connects to vault configuration
-      - "configserver:http://localhost:8888"  #connects to configserver on github
-
   cloud:
     vault:
-      uri: ${VAULT_ADDR:http://127.0.0.1:8200}
+      uri: http://127.0.0.1:8200
 
-      authentication: APPROLE
+    config:
+      uri: http://localhost:8888
 
-      app-role:
-        role-id: ${VAULT_ROLE_ID}
-        secret-id: ${VAULT_SECRET_ID}
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
 
-      kv:
-        enabled: true
-        backend: secret
-        backend-version: 2
-        
-logging:
-  level:
-    org.springframework.web: DEBUG
-    org.springframework.servlet: DEBUG
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "health,info,metrics"
-  endpoint:
-    health:
-      probes:
-        enabled: true
-      show-details: always
-
-server:
-  port: ${PATIENT_SERVICE_PORT:8083}
-  
-  
+  security:
+    oauth2:
+      resourceserver:    #patient service is resource server {application that protects its apis using access tokens} 
+        jwt:
+          issuer-uri:  http://localhost:8180/realms/healthcare-system     #identifies keycloak realm that issues your token
+      
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

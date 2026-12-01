@@ -1,0 +1,19 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local secrets and configuration
+**/application-local.yml
+**/application-secrets.yml
+**/vault-token
+**/secret-id
+**/credentials*
+
+# Logs
+*.log
+logs/
+
+# Eclipse
+.metadata/
+.settings/
