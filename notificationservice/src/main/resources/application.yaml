@@ -1,11 +1,7 @@
 spring:
   application:
     name: notification-service
-  profiles:
-    active: ${SPRING_PROFILES_ACTIVE:dev}
       
-spring:
-  
   mail:
     host: smtp.gmail.com    #gmail's smtp host
     port: 587      #gmail's smtp submission port using starttls

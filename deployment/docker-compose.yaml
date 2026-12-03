@@ -35,6 +35,6 @@ services:
 
 volumes:
   vault_data:
-    name: healthcare_vault_data
+    name: healthcare_vault_data_updated
   keycloak_data:
     name: healthcare_keycloak_data
