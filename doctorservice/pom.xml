@@ -107,6 +107,12 @@
     		<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
 		</dependency>
 		
+		<!-- Spring Cloud Starter config -->
+		<dependency>
+    		<groupId>org.springframework.cloud</groupId>
+    		<artifactId>spring-cloud-starter-config</artifactId>
+		</dependency>
+		
 	</dependencies>
 	
 	<!-- Spring Cloud BOM special dependency management file that centralizes, synchronizes version numbers for all spring cloud projects -->

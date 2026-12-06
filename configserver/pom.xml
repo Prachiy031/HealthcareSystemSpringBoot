@@ -49,12 +49,6 @@
 			<scope>test</scope>
 		</dependency>
 		
-		<!-- Vault dependency for storing secrets {password, username}-->
-		<dependency>
-    		<groupId>org.springframework.cloud</groupId>
-    		<artifactId>spring-cloud-starter-vault-config</artifactId>
-		</dependency>
-		
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
