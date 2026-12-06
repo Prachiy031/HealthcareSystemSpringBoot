@@ -19,4 +19,4 @@ management:
       show-details: always
     
 server:
-  port: ${ADMIN_SERVER_PORT:8083}
+  port: ${ADMIN_SERVER_PORT:9080}

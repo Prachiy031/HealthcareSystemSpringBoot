@@ -10,7 +10,7 @@ import de.codecentric.boot.admin.server.config.EnableAdminServer;
  * Or By registering every services to admin service instead of eureka server
  * */
 @SpringBootApplication
-@EnableAdminServer       //enables this class as admin server - enables central monitoring dashboard
+@EnableAdminServer          //enables this class as admin server - enables central monitoring dashboard
 public class AdminserverApplication {
 
 	public static void main(String[] args) {
