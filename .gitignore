@@ -1,7 +1,6 @@
 # Environment files
 .env
 .env.*
-.env.example
 
 # Local secrets and configuration
 **/application-local.yml

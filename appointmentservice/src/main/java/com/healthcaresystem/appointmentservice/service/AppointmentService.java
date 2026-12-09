@@ -125,7 +125,7 @@ public class AppointmentService {
     		
     	}catch(Exception e) {
     		
-    		throw new ResourceNotFoundException("Error booking appointment");
+    		throw new ResourceNotFoundException("Error booking appointment "+e.getMessage());
     		
     	}
     }
