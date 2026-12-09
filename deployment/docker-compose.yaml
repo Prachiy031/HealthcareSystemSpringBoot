@@ -4,19 +4,14 @@ services:
     image: hashicorp/vault:1.18
     container_name: healthcare-vault
     restart: unless-stopped
-
     ports:
       - "8200:8200"
-
     cap_add:
       - IPC_LOCK
-
     volumes:
       - vault_data:/vault/file            #vault_data: docker named volume
       - ./vault/config/vault.hcl:/vault/config/vault.hcl:ro
-
     command: vault server -config=/vault/config/vault.hcl
-
     environment:
       VAULT_ADDR: http://127.0.0.1:8200
       
@@ -32,9 +27,20 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
     volumes:
       - keycloak_data:/opt/keycloak/data
+      
+  mongodb:
+    image: mongo:7
+    container_name: healthcare-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
 
 volumes:
   vault_data:
     name: healthcare_vault_data_updated
   keycloak_data:
     name: healthcare_keycloak_data
+  mongodb_data:
+    name: mongodb_data
