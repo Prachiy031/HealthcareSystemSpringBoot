@@ -1,4 +1,4 @@
-package com.healthcareystem.doctorservice.repository;
+package com.healthcaresystem.doctorservice.repository;
 
 import java.util.Optional;
 import java.util.UUID;

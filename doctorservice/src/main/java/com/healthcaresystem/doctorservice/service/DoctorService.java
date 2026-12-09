@@ -15,7 +15,7 @@ import com.healthcaresystem.doctorservice.dto.payloadrequest.DoctorRequest;
 import com.healthcaresystem.doctorservice.exception.ResourceNotFoundException;
 import com.healthcaresystem.doctorservice.model.Doctor;
 import com.healthcaresystem.doctorservice.model.DoctorStatus;
-import com.healthcareystem.doctorservice.repository.DoctorServiceRepository;
+import com.healthcaresystem.doctorservice.repository.DoctorServiceRepository;
 
 /* Service class for applying business logic */
 
