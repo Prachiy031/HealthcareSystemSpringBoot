@@ -14,19 +14,25 @@ services:
     command: vault server -config=/vault/config/vault.hcl
     environment:
       VAULT_ADDR: http://127.0.0.1:8200
-      
-  keycloak:
-    image: quay.io/keycloak/keycloak:latest
-    container_name: healthcare-keycloak
-    command: start-dev
+
+  mysql:              #for storing keyclaok data {realm data, user's data {registration data with hashed password}}
+    image: mysql:8.4
+    container_name: healthcare-mysql
     restart: unless-stopped
-    ports:
-      - "8180:8080"
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME}
-      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: keycloak
+      MYSQL_USER: keycloak
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3307:3306"
     volumes:
-      - keycloak_data:/opt/keycloak/data
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p\"$${MYSQL_ROOT_PASSWORD}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
       
   mongodb:
     image: mongo:7
@@ -37,10 +43,35 @@ services:
     volumes:
       - mongodb_data:/data/db
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: healthcare-keycloak
+    command: start-dev
+    restart: unless-stopped
+    ports:
+      - "8180:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      
+      KC_DB: mysql
+      KC_DB_URL_HOST: mysql
+      KC_DB_URL_DATABASE: keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${MYSQL_PASSWORD}
+      
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      
 volumes:
-  vault_data:
-    name: healthcare_vault_data_updated
+  vault_data:    #compose file alias name
+    name: healthcare_vault_data_updated      #actual name of volume -- if not present then projectname_alias volume will be created
   keycloak_data:
     name: healthcare_keycloak_data
   mongodb_data:
-    name: mongodb_data
+    name: healthcare_mongodb_data
+  mysql_data:
+    name: healthcare_mysql_data
