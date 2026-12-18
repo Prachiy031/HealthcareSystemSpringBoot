@@ -9,7 +9,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
-/* Securing your Doctor service APIs using spring security and Keycloak JWT authentication
+/* Securing Doctor service APIs using spring security and Keycloak JWT authentication
  * Keycloak handles user authentication and issues JWT token 
  * Spring Security validates those tokens and applies your authorization rules
  */
@@ -18,9 +18,10 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 	
-	/* Convert roles accepted/understood by spring security {ROLE_ADMIN} from roles in token issued by keycloak {ADMIN} 
-	 * JwtAuthenticationConverter : inbuilt class for converting authenticated JWT into spring security JWTauthentication token
-	 * setJwtGrantedAuthoritiesConverter : inbuilt method available which accepts a converter responsible for extracting authorities from the JWT
+	/* Bridges the gap between Keycloak and Spring Security roles:
+	 * 1. Keycloak sends roles as "ADMIN", while Spring Security expects "ROLE_ADMIN".
+	 * 2. JwtAuthenticationConverter (built-in) turns a validated JWT{valid token, not expired yet} into a Spring Security user token -> which wraps raw jwt inside it(JWTAuthenticationtoken which is hided into JwtAuthenticationConverter) {contains decoded jwt, authorities, authentication status}.
+	 * 3. setJwtGrantedAuthoritiesConverter plugs in our custom KeycloakRoleConverter to extract and prefix those roles.
 	 */
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter(
@@ -68,7 +69,7 @@ public class SecurityConfig {
 
                 // Add doctor
                 .requestMatchers("/api/v1/doctor")
-                    .hasRole("ADMIN")
+                    .hasAnyRole("ADMIN", "DOCTOR")
 
                 // Update doctor
                 .requestMatchers("/api/v1/doctor/updatedoctor/**")

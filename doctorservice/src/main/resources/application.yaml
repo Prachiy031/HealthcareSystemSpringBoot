@@ -4,7 +4,7 @@ spring:
     
   config:             
     import: 
-      - "vault://"     #connects to vault configuration
+      - "vault:///secret/secret/doctor-service"     #connects to vault configuration #important path
       - "configserver:${CONFIG_SERVER_URL:http://localhost:8888}"  #connects to configserver on github
 
   security:
@@ -26,14 +26,13 @@ spring:
         backend: secret
         backend-version: 2
 
-  data:
-    mongodb:
-      host: ${MONGODB_HOST:localhost}
-      port: ${MONGODB_PORT:27017}
-      database: ${DOCTOR_MONGODB_DATABASE:healthcare_doctor}
-      username: ${mongo_username}
-      password: ${mongo_password}
-      authentication-database: ${MONGODB_AUTH_DATABASE:admin}
+  mongodb:
+    host: ${MONGODB_HOST:localhost}
+    port: ${MONGODB_PORT:27017}
+    database: ${DOCTOR_MONGODB_DATABASE:healthcare_doctor}
+    username: ${mongo-username}
+    password: ${mongo-password}
+    authentication-database: ${MONGODB_AUTH_DATABASE:admin}
       
 eureka:                #this service acts as eureka client to eureka servers
   client:
@@ -60,4 +59,8 @@ logging:
   level:
     org.springframework.web: DEBUG
     org.springframework.servlet: DEBUG
+    org.springframework.vault: DEBUG
+    org.springframework.vault.authentication: DEBUG
+    org.springframework.vault.core: DEBUG
+    org.springframework.boot.context.config: DEBUG
     
