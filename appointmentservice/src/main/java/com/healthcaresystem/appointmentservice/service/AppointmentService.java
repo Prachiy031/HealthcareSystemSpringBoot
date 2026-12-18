@@ -218,10 +218,10 @@ public class AppointmentService {
     /* Fetches Doctor details */
     private Doctor fetchDoctorDetails(String doctorId) {
     	
-    	if(isDevelopmentEnvironment()) {
-    		/* Return Mock Doctor Object, as we can develop and test appointment service without doctor service {if it is not built yet} */
-    		return new Doctor(doctorId, "Ashok", "Seth" ,"ashokSethHealthCardio@gmail.com", "9080788760", "Cardiology", 10, "ACTIVE");
-    	}
+//    	if(isDevelopmentEnvironment()) {
+//    		/* Return Mock Doctor Object, as we can develop and test appointment service without doctor service {if it is not built yet} */
+//    		return new Doctor(doctorId, "Ashok", "Seth" ,"ashokSethHealthCardio@gmail.com", "9080788760", "Cardiology", 10, "ACTIVE");
+//    	}
     	
     	/* Call Doctor service through feign client - doctorserviceclient*/
     	ResponseEntity<GenericResponse<Doctor>> responseEntity = doctorServiceClient.getDoctorById(doctorId);
@@ -239,10 +239,10 @@ public class AppointmentService {
     /* Fetches Patient details */
     private Patient fetchPatientDetails(String patientId) {
     	
-    	if(isDevelopmentEnvironment()) {
-    		/* Return Mock Patient Object, as we can develop and test appointment service without patient service {if it is not built yet} */
-    		return new Patient(patientId, "Ana", "Smith" ,"ana23smith@gmail.com", "9080788760", 34);
-    	}
+//    	if(isDevelopmentEnvironment()) {
+//    		/* Return Mock Patient Object, as we can develop and test appointment service without patient service {if it is not built yet} */
+//    		return new Patient(patientId, "Ana", "Smith" ,"ana23smith@gmail.com", "9080788760", 34);
+//    	}
     	
     	/* call patient service using feign client- patientserviceclient*/
     	ResponseEntity<GenericResponse<Patient>> responseEntity = patientServiceClient.getPatientById(patientId);
@@ -257,11 +257,11 @@ public class AppointmentService {
     	
     }
     
-	/* Checks current env is dev env or not */
-	private boolean isDevelopmentEnvironment() {
-		
-		return "dev".equalsIgnoreCase(environment);
-		
-	}
+//	/* Checks current env is dev env or not */
+//	private boolean isDevelopmentEnvironment() {
+//		
+//		return "dev".equalsIgnoreCase(environment);
+//		
+//	}
 	
 }
