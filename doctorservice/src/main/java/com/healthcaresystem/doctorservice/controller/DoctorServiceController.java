@@ -7,6 +7,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -92,10 +94,11 @@ public class DoctorServiceController {
 	 * @return response entity of created doctor entity as a data
 	 */
 	@PostMapping
-	public ResponseEntity<GenericResponse<Doctor>> saveDoctor(@Valid @RequestBody DoctorRequest doctorRequest){
+	public ResponseEntity<GenericResponse<Doctor>> saveDoctor(@Valid @RequestBody DoctorRequest doctorRequest, @AuthenticationPrincipal Jwt jwt){
 		
 		try {
-			Doctor createdDoctor = doctorService.addDoctor(doctorRequest);
+			String keycloakUserId = jwt.getSubject();       /* get keycloak user id from jwt token */
+			Doctor createdDoctor = doctorService.addDoctor(doctorRequest, keycloakUserId);
 			logger.info("Saved doctor sucsessfully");
 			return ResponseEntity.ok().body(new GenericResponse<>("Saved doctor successfully", createdDoctor));
 		}catch(Exception e) {

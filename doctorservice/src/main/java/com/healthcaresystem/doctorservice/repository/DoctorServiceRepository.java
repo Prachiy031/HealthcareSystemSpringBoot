@@ -18,4 +18,6 @@ public interface DoctorServiceRepository extends MongoRepository<Doctor, UUID>{
 	/* Retrieving doctor by email */
 	Optional<Doctor> findByEmail(String email);
 	
+	/* Retrieving doctor by keycloak user id given as sub in token */
+	Optional<Doctor> findByKeycloakUserId(String keycloakUserId);
 }

@@ -35,6 +35,8 @@ public class Doctor {
 	
 	private Integer yearsOfExperience;
 	
-	private DoctorStatus status;	
+	private DoctorStatus status;
+	
+	private String keycloakUserId;
 	
 }

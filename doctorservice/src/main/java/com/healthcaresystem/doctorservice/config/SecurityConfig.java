@@ -67,9 +67,14 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/doctor/all")
                     .hasAnyRole("PATIENT", "ADMIN")
 
-                // Add doctor
+                // Add doctor - allow authenticated user during initial registration
                 .requestMatchers("/api/v1/doctor")
-                    .hasAnyRole("ADMIN", "DOCTOR")
+                    .authenticated()
+                    
+
+                 // Complete Doctor onboarding
+                 .requestMatchers("/api/v1/onboarding/complete")
+                     .authenticated()
 
                 // Update doctor
                 .requestMatchers("/api/v1/doctor/updatedoctor/**")

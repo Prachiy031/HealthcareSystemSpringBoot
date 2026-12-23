@@ -28,6 +28,9 @@ public class DoctorService {
 	@Autowired
 	private DoctorServiceRepository doctorRepository;
 	
+	@Autowired
+	private KeycloakAdminService keycloakAdminService;
+	
 	/* Retrieve all doctors in list 
 	 * @return List of Doctor entity
 	 * */
@@ -82,7 +85,7 @@ public class DoctorService {
 	 * @param DoctorRequest DTO object
 	 * @return created Doctor entity
 	 * */
-	public Doctor addDoctor(DoctorRequest doctorRequest) throws Exception{
+	public Doctor addDoctor(DoctorRequest doctorRequest, String keycloakUserId) throws Exception{
 		
 		/* Retrieve doctor details with email 
 		 * Check if doctor with same email already exists 
@@ -108,8 +111,24 @@ public class DoctorService {
 							doctorRequest.getPhone(),
 							doctorRequest.getSpeciality(),
 							doctorRequest.getYearsOfExperience(),
-							DoctorStatus.fromJsonToEnum(doctorRequest.getStatus())
+							DoctorStatus.fromJsonToEnum(doctorRequest.getStatus()),
+							keycloakUserId
 							);
+	
+		String userType = keycloakAdminService.getUserType(keycloakUserId);
+
+		if (!"DOCTOR".equals(userType)) {
+		    throw new IllegalArgumentException(
+		        "Only users registered as DOCTOR can create a doctor profile");
+		}
+		
+		Optional<Doctor> existingProfile =
+		        doctorRepository.findByKeycloakUserId(keycloakUserId);
+
+		if (existingProfile.isPresent()) {
+		    throw new IllegalArgumentException(
+		        "Doctor profile already exists for this user");
+		}
 		
 		logger.info("Saved doctor with id: "+ uuid);
 		return doctorRepository.save(newDoctor);
